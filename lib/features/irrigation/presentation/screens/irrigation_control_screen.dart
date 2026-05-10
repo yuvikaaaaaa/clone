@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:jalkrishi_ai/core/widgets/adaptive_scaffold.dart';
 
 import '../widgets/currently-watering-card.dart';
+import '../widgets/operational.dart';
+import '../widgets/upcoming-rotations-card.dart';
+import '../widgets/weather-cards.dart';
 
 class IrrigationControlScreen extends StatefulWidget {
   const IrrigationControlScreen({super.key});
@@ -16,7 +19,19 @@ class _IrrigationControlScreenState extends State<IrrigationControlScreen> {
   Widget build(BuildContext context) {
     return AdaptiveScaffold(
       showAppHeader: true,
-      body: Column(CurrentlyWateringCard(), const SizedBox(height: 24)),
+      title: 'Supercool Coder\'s Farm',
+      currentIndex: 1,
+      body: Column(
+        children: [
+          const CurrentlyWateringCard(),
+          const SizedBox(height: 20),
+          OperationalModeCard(),
+          const SizedBox(height: 20),
+          WeatherMoistureCard(),
+          const SizedBox(height: 20),
+          UpcomingRotationsCard(),
+        ],
+      ),
     );
   }
 }

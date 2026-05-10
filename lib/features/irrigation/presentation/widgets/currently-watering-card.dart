@@ -6,7 +6,7 @@ class CurrentlyWateringCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.only(top: 112, left: 24, right: 24),
+      padding: const EdgeInsets.all(20),
       child: Container(
         width: double.infinity,
         constraints: const BoxConstraints(maxWidth: 1536),

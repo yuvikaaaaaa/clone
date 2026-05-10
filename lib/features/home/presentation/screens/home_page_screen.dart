@@ -19,7 +19,8 @@ class _HomePageScreenState extends State<HomePageScreen> {
   Widget build(BuildContext context) {
     return AdaptiveScaffold(
       showAppHeader: true,
-      title: 'Supercool Farmer',
+      currentIndex: 0,
+      title: 'Supercool Coder\'s Farm',
       body: Padding(
         padding: const EdgeInsets.all(28),
         child: Column(

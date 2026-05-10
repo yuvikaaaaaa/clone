@@ -15,6 +15,8 @@ class AppImages {
   static const String frame1 = "assets/fields/frame1.jpg";
   static const String frame2 = "assets/fields/frame2.jpg";
   static const String frame3 = "assets/fields/frame3.jpg";
+  static const String handsPlantingSeedlings =
+      "assets/fields/hands-planting-seedlings-field.jpg";
 
   // SVG images
   static const String sunny = "assets/app-icons/sun.svg";
