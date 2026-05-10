@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+
+import '../../../../core/theme/image.dart';
 
 class CropHealthCard extends StatelessWidget {
   final String status;
@@ -39,17 +42,15 @@ class CropHealthCard extends StatelessWidget {
                   children: [
                     /// First Triangle
                     Positioned.fill(
-                      child: ClipPath(
-                        clipper: _TriangleClipper(startPoint: 0.25),
-                        child: Container(color: Colors.black.withOpacity(0.06)),
-                      ),
-                    ),
-
-                    /// Second Triangle
-                    Positioned.fill(
-                      child: ClipPath(
-                        clipper: _TriangleClipper(startPoint: 0.55),
-                        child: Container(color: Colors.black.withOpacity(0.10)),
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          SvgPicture.asset(
+                            AppImages.tree,
+                            fit: BoxFit.cover,
+                            color: Color(0xFF2C732F).withOpacity(0.3),
+                          ),
+                        ],
                       ),
                     ),
                   ],
@@ -64,8 +65,8 @@ class CropHealthCard extends StatelessWidget {
                 children: [
                   /// Left Icon Circle
                   Container(
-                    width: 120,
-                    height: 120,
+                    width: 72,
+                    height: 72,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
                       color: Colors.white.withOpacity(0.16),
@@ -129,26 +130,4 @@ class CropHealthCard extends StatelessWidget {
       ),
     );
   }
-}
-
-/// Triangle Clipper
-class _TriangleClipper extends CustomClipper<Path> {
-  final double startPoint;
-
-  _TriangleClipper({required this.startPoint});
-
-  @override
-  Path getClip(Size size) {
-    final path = Path();
-
-    path.moveTo(size.width, 0);
-    path.lineTo(size.width * startPoint, size.height);
-    path.lineTo(size.width, size.height);
-    path.close();
-
-    return path;
-  }
-
-  @override
-  bool shouldReclip(CustomClipper<Path> oldClipper) => false;
 }

@@ -1,319 +1,154 @@
 import 'package:flutter/material.dart';
-import '../../../../core/theme/app_colors.dart';
 
-class Message {
-  final String text;
-  final bool isUser;
-  final DateTime timestamp;
+import '../../../../core/widgets/adaptive_scaffold.dart';
+import '../Widget/chat-design.dart';
+import '../Widget/chat-model.dart';
+import '../Widget/input-text.dart';
 
-  Message({required this.text, required this.isUser, required this.timestamp});
+class JalKrishiChatScreen extends StatefulWidget {
+  const JalKrishiChatScreen({super.key});
+
+  @override
+  State<JalKrishiChatScreen> createState() => _JalKrishiChatScreenState();
 }
 
-class AIAssistantScreen extends StatefulWidget {
-  const AIAssistantScreen({super.key});
+class _JalKrishiChatScreenState extends State<JalKrishiChatScreen> {
+  final TextEditingController _controller = TextEditingController();
 
-  @override
-  State<AIAssistantScreen> createState() => _AIAssistantScreenState();
-}
+  final List<ChatMessageModel> messages = [
+    ChatMessageModel(
+      id: "1",
+      message:
+          "Hello Ram. Your soil moisture is at 12%. It is very dry.\nShould I start watering now?",
+      isUser: false,
+      time: DateTime.now(),
+    ),
+    ChatMessageModel(
+      id: "2",
+      message: "Wait, is it going to rain today?",
+      isUser: true,
+      time: DateTime.now(),
+    ),
+    ChatMessageModel(
+      id: "3",
+      message:
+          "Yes, there is a 70% chance of rain around 4:00 PM. We should wait to save water.",
+      isUser: false,
+      time: DateTime.now(),
+    ),
+    ChatMessageModel(
+      id: "4",
+      message: "Satellite imagery shows clouds moving in from the West",
+      isUser: false,
+      image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+      suggestions: ["When should I water?", "Is soil dry?"],
+      time: DateTime.now(),
+    ),
+  ];
 
-class _AIAssistantScreenState extends State<AIAssistantScreen> {
-  late TextEditingController _controller;
-  final List<Message> messages = [];
-  final ScrollController _scrollController = ScrollController();
-
-  @override
-  void initState() {
-    super.initState();
-    _controller = TextEditingController();
-    // Add welcome message
-    messages.add(
-      Message(
-        text:
-            'नमस्ते! 👋 मैं आपका खेती सहायक हूँ। आपके खेत के बारे में कोई भी सवाल पूछें।',
-        isUser: false,
-        timestamp: DateTime.now(),
-      ),
-    );
-  }
-
-  @override
-  void dispose() {
-    _controller.dispose();
-    _scrollController.dispose();
-    super.dispose();
-  }
-
-  void _sendMessage(String text) {
-    if (text.isEmpty) return;
+  void sendMessage() {
+    if (_controller.text.trim().isEmpty) return;
 
     setState(() {
       messages.add(
-        Message(text: text, isUser: true, timestamp: DateTime.now()),
+        ChatMessageModel(
+          id: DateTime.now().toString(),
+          message: _controller.text,
+          isUser: true,
+          time: DateTime.now(),
+        ),
       );
     });
 
     _controller.clear();
-    _scrollToBottom();
-
-    // Simulate AI response
-    Future.delayed(const Duration(milliseconds: 1000), () {
-      setState(() {
-        messages.add(
-          Message(
-            text: _getAIResponse(text),
-            isUser: false,
-            timestamp: DateTime.now(),
-          ),
-        );
-      });
-      _scrollToBottom();
-    });
-  }
-
-  void _scrollToBottom() {
-    Future.delayed(const Duration(milliseconds: 100), () {
-      _scrollController.animateTo(
-        _scrollController.position.maxScrollExtent,
-        duration: const Duration(milliseconds: 300),
-        curve: Curves.easeOut,
-      );
-    });
-  }
-
-  String _getAIResponse(String userMessage) {
-    final lowerMessage = userMessage.toLowerCase();
-
-    if (lowerMessage.contains('moisture') || lowerMessage.contains('सूखा')) {
-      return '🌾 आपकी मिट्टी की नमी 65% है, जो आदर्श है। सिंचाई की अभी आवश्यकता नहीं है।';
-    } else if (lowerMessage.contains('water') ||
-        lowerMessage.contains('पानी')) {
-      return '💧 आपके टैंक में 3900 लीटर पानी है। इस गति से आप 4-5 घंटे तक सिंचाई कर सकते हैं।';
-    } else if (lowerMessage.contains('fertilizer') ||
-        lowerMessage.contains('खाद')) {
-      return '🌾 चावल के लिए यूरिया 50 किग्रा/हेक्टेयर की सिफारिश दी जाती है।';
-    } else if (lowerMessage.contains('weather') ||
-        lowerMessage.contains('मौसम')) {
-      return '☀️ अगली 3 दिनों में कोई वर्षा की संभावना नहीं है। सिंचाई जारी रखें।';
-    }
-    return '✓ आपका सुझाव सहेज दिया गया है। अपने क्षेत्र के विशेषज्ञ से परामर्श लें।';
   }
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
-      child: Column(
+    return AdaptiveScaffold(
+      currentIndex: 2,
+      showAppHeader: true,
+      title: "JalKrishi AI",
+
+      body: Column(
         children: [
-          // Header
+          /// TOP STATUS CARD
           Container(
-            padding: const EdgeInsets.all(16),
+            margin: const EdgeInsets.all(16),
+            padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              color: AppColors.tertiaryDark,
-              border: Border(
-                bottom: BorderSide(
-                  color: AppColors.primaryDark.withOpacity(0.2),
-                ),
+              borderRadius: BorderRadius.circular(34),
+              gradient: const LinearGradient(
+                colors: [Color(0xff0D6B14), Color(0xff2E8B38)],
               ),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(.12),
+                  blurRadius: 15,
+                  offset: const Offset(0, 8),
+                ),
+              ],
             ),
             child: Row(
               children: [
-                const CircleAvatar(
-                  backgroundColor: AppColors.primaryDark,
-                  child: Text('🤖', style: TextStyle(fontSize: 24)),
+                const Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "Current Soil Status",
+                        style: TextStyle(
+                          color: Colors.white70,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w600,
+                        ),
+                      ),
+
+                      SizedBox(height: 8),
+
+                      Text(
+                        "DRY",
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 38,
+                          fontWeight: FontWeight.bold,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
-                const SizedBox(width: 12),
-                Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'JalKrishi AI',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      'Always online to help 🟢',
-                      style: TextStyle(
-                        color: AppColors.tertiaryDark,
-                        fontSize: 12,
-                      ),
-                    ),
-                  ],
+
+                Container(
+                  height: 62,
+                  width: 62,
+                  decoration: BoxDecoration(
+                    color: Colors.white.withOpacity(.15),
+                    shape: BoxShape.circle,
+                  ),
+                  child: const Icon(
+                    Icons.water_drop_outlined,
+                    color: Colors.white70,
+                    size: 34,
+                  ),
                 ),
               ],
             ),
           ),
 
-          // Messages
+          /// CHAT LIST
           Expanded(
             child: ListView.builder(
-              controller: _scrollController,
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.symmetric(horizontal: 16),
               itemCount: messages.length,
               itemBuilder: (context, index) {
-                final message = messages[index];
-                return _buildMessageBubble(message);
+                return ChatBubbleWidget(message: messages[index]);
               },
             ),
           ),
 
-          // Suggested Queries
-          if (messages.length == 1)
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              child: Column(
-                children: [
-                  const Text(
-                    'Quick Questions',
-                    style: TextStyle(
-                      color: AppColors.tertiaryDark,
-                      fontSize: 12,
-                    ),
-                  ),
-                  const SizedBox(height: 12),
-                  Row(
-                    children: [
-                      Expanded(child: _buildSuggestedButton('💧 Water Status')),
-                      const SizedBox(width: 8),
-                      Expanded(child: _buildSuggestedButton('🌾 Crop Tips')),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  Row(
-                    children: [
-                      Expanded(child: _buildSuggestedButton('⚠️ Alerts')),
-                      const SizedBox(width: 8),
-                      Expanded(child: _buildSuggestedButton('📊 History')),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                ],
-              ),
-            ),
-
-          // Input Field
-          Container(
-            padding: const EdgeInsets.all(16),
-            decoration: BoxDecoration(
-              color: AppColors.tertiaryDark,
-              border: Border(
-                top: BorderSide(color: AppColors.primaryDark.withOpacity(0.2)),
-              ),
-            ),
-            child: Row(
-              children: [
-                Expanded(
-                  child: TextField(
-                    controller: _controller,
-                    style: const TextStyle(color: Colors.white),
-                    decoration: InputDecoration(
-                      hintText: 'Ask something... 💬',
-                      hintStyle: TextStyle(color: AppColors.tertiaryDark),
-                      border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                        borderSide: BorderSide(
-                          color: AppColors.primaryDark.withOpacity(0.3),
-                        ),
-                      ),
-                      focusedBorder: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                        borderSide: const BorderSide(
-                          color: AppColors.tertiaryDark,
-                          width: 2,
-                        ),
-                      ),
-                      contentPadding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 12,
-                      ),
-                    ),
-                    maxLines: null,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                Container(
-                  decoration: BoxDecoration(
-                    shape: BoxShape.circle,
-                    color: AppColors.primaryDark,
-                    boxShadow: [
-                      BoxShadow(
-                        color: AppColors.primaryDark.withOpacity(0.4),
-                        blurRadius: 12,
-                      ),
-                    ],
-                  ),
-                  child: IconButton(
-                    icon: const Icon(Icons.send, color: Colors.white),
-                    onPressed: () => _sendMessage(_controller.text),
-                  ),
-                ),
-              ],
-            ),
-          ),
+          /// INPUT
+          ChatInputWidget(controller: _controller, onSend: sendMessage),
         ],
-      ),
-    );
-  }
-
-  Widget _buildMessageBubble(Message message) {
-    return Padding(
-      padding: const EdgeInsets.only(bottom: 12),
-      child: Align(
-        alignment: message.isUser
-            ? Alignment.centerRight
-            : Alignment.centerLeft,
-        child: Container(
-          constraints: BoxConstraints(
-            maxWidth: MediaQuery.of(context).size.width * 0.75,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(
-            color: message.isUser
-                ? AppColors.primaryDark
-                : AppColors.tertiaryDark,
-            borderRadius: BorderRadius.only(
-              topLeft: const Radius.circular(16),
-              topRight: const Radius.circular(16),
-              bottomLeft: Radius.circular(message.isUser ? 16 : 0),
-              bottomRight: Radius.circular(message.isUser ? 0 : 16),
-            ),
-            border: message.isUser
-                ? null
-                : Border.all(
-                    color: AppColors.tertiaryDark.withOpacity(0.3),
-                    width: 1,
-                  ),
-          ),
-          child: Text(
-            message.text,
-            style: TextStyle(color: Colors.white, fontSize: 14),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildSuggestedButton(String text) {
-    return GestureDetector(
-      onTap: () => _sendMessage(text),
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 12),
-        decoration: BoxDecoration(
-          color: AppColors.tertiaryDark,
-          borderRadius: BorderRadius.circular(12),
-          border: Border.all(color: AppColors.primaryDark.withOpacity(0.3)),
-        ),
-        child: Text(
-          text,
-          textAlign: TextAlign.center,
-          style: const TextStyle(
-            color: Colors.white,
-            fontSize: 12,
-            fontWeight: FontWeight.w500,
-          ),
-        ),
       ),
     );
   }

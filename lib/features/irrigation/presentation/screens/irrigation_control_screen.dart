@@ -21,16 +21,18 @@ class _IrrigationControlScreenState extends State<IrrigationControlScreen> {
       showAppHeader: true,
       title: 'Supercool Coder\'s Farm',
       currentIndex: 1,
-      body: Column(
-        children: [
-          const CurrentlyWateringCard(),
-          const SizedBox(height: 20),
-          OperationalModeCard(),
-          const SizedBox(height: 20),
-          WeatherMoistureCard(),
-          const SizedBox(height: 20),
-          UpcomingRotationsCard(),
-        ],
+      body: SingleChildScrollView(
+        child: Column(
+          children: [
+            const CurrentlyWateringCard(),
+            const SizedBox(height: 20),
+            OperationalModeCard(),
+            const SizedBox(height: 20),
+            WeatherMoistureCard(),
+            const SizedBox(height: 20),
+            UpcomingRotationsCard(),
+          ],
+        ),
       ),
     );
   }

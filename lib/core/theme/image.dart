@@ -23,5 +23,6 @@ class AppImages {
   static const String rainy = "assets/app-icons/rainy.svg";
   static const String cloudy = "assets/app-icons/cloudy.svg";
   static const String stormy = "assets/app-icons/stormy.svg";
+  static const String tree = "assets/app-icons/tree.svg";
   static const String locationIcon = "assets/app-icons/location-icon.png";
 }
