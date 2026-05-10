@@ -1,0 +1,2 @@
+# JalKRishi.AI
+Agriculture app
