@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-
+import 'package:jalkrishi_ai/features/history/presentation/screens/history_screen.dart';
 import '../../features/ai_assistant/presentation/screens/ai_assistant_screen.dart';
+import '../../features/alerts/presentation/screens/alerts_screen.dart';
 import '../../features/home/presentation/screens/home_page_screen.dart';
 import '../../features/irrigation/presentation/screens/irrigation_control_screen.dart';
-
 import 'custom-app-header.dart';
 import 'custom-bottom-nav-bar.dart';
 
@@ -161,19 +161,11 @@ class AdaptiveScaffold extends StatelessWidget {
         break;
 
       case 3:
-        screen = const ComingSoonScreen(
-          title: "Alerts",
-          icon: Icons.notifications_rounded,
-          currentIndex: 3,
-        );
+        screen = AlertsScreen();
         break;
 
       case 4:
-        screen = const ComingSoonScreen(
-          title: "History",
-          icon: Icons.history_rounded,
-          currentIndex: 4,
-        );
+        screen = HistoryScreen();
         break;
 
       default:

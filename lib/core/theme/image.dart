@@ -18,11 +18,18 @@ class AppImages {
   static const String handsPlantingSeedlings =
       "assets/fields/hands-planting-seedlings-field.jpg";
 
-  // SVG images
+  // SVG images icons
   static const String sunny = "assets/app-icons/sun.svg";
   static const String rainy = "assets/app-icons/rainy.svg";
   static const String cloudy = "assets/app-icons/cloudy.svg";
   static const String stormy = "assets/app-icons/stormy.svg";
   static const String tree = "assets/app-icons/tree.svg";
   static const String locationIcon = "assets/app-icons/location-icon.png";
+  static const String grain = "assets/app-icons/tgrain.svg";
+
+  static const String brain = "assets/app-icons/brain.svg";
+
+  // fieldimages
+  static const String beautifulRainbowNature =
+      "assets/fields/beautiful-rainbow-nature.jpg";
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:jalkrishi_ai/core/theme/image.dart';
 
 import '../../../../core/widgets/adaptive_scaffold.dart';
 import '../Widget/chat-design.dart';
@@ -40,7 +41,7 @@ class _JalKrishiChatScreenState extends State<JalKrishiChatScreen> {
       id: "4",
       message: "Satellite imagery shows clouds moving in from the West",
       isUser: false,
-      image: "https://images.unsplash.com/photo-1500382017468-9049fed747ef",
+      image: AppImages.beautifulRainbowNature,
       suggestions: ["When should I water?", "Is soil dry?"],
       time: DateTime.now(),
     ),

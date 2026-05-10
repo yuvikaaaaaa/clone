@@ -39,7 +39,7 @@ class ChatBubbleWidget extends StatelessWidget {
                 if (message.image != null)
                   ClipRRect(
                     borderRadius: BorderRadius.circular(20),
-                    child: Image.network(
+                    child: Image.asset(
                       message.image!,
                       height: 160,
                       width: double.infinity,
@@ -80,6 +80,7 @@ class ChatBubbleWidget extends StatelessWidget {
                                 e,
                                 style: const TextStyle(
                                   fontWeight: FontWeight.w600,
+                                  color: Colors.indigoAccent,
                                 ),
                               ),
                             ),

@@ -99,7 +99,7 @@ class CustomAppHeader extends StatelessWidget {
               child: CircleAvatar(
                 radius: 28,
                 backgroundImage: NetworkImage(
-                  'https://i.pravatar.cc/150?img=3',
+                  'https://i.pravatar.cc/150?img=5', // show the random avatar image
                 ),
                 backgroundColor: Colors.transparent,
               ),
